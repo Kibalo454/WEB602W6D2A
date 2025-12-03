@@ -1,26 +1,38 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <script>
-            function clickSessionCounter() {
-                if( /*replace with typeof*/ ) { // this means Storage was never created
-                    if () { // if sessionStorage exist Add 1
-                        
-                    } else {
-                         // else set sessionStorage to 1
-                    }
-                    
-                } else {
-                    
-                }
-            }
-        </script>
-    </head>
-     
-    <body>
-        <p><button onclick="" type="button">Click me!</button></p>
-        <div id="result"></div>
-        <p>Click the button to see the counter increase.</p>
-        <p>Close the browser tab, to reset the counter.</p>
-    </body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Session Storage Counter</title>
+    <script>
+      function clickSessionCounter() {
+        // Check if Web Storage is supported
+        if (typeof Storage !== "undefined") {
+          // If a counter already exists, increment it
+          if (sessionStorage.clickcount) {
+            sessionStorage.clickcount = Number(sessionStorage.clickcount) + 1;
+          } else {
+            // Otherwise start it at 1
+            sessionStorage.clickcount = 1;
+          }
+
+          document.getElementById("result").innerHTML =
+            "You have clicked the button " +
+            sessionStorage.clickcount +
+            " time(s) in this session.";
+        } else {
+          document.getElementById("result").innerHTML =
+            "Sorry, your browser does not support web storage...";
+        }
+      }
+    </script>
+  </head>
+
+  <body>
+    <p>
+      <button onclick="clickSessionCounter()" type="button">Click me!</button>
+    </p>
+    <div id="result"></div>
+    <p>Click the button to see the counter increase.</p>
+    <p>Close the browser tab to reset the counter.</p>
+  </body>
 </html>
